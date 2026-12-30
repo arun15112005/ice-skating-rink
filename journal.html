@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Winter gallery and seasonal stories from FROST — The Art of Gliding." />
+  <title>Gallery &amp; Journal — FROST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- Northern Lights Sky (Dark Mode) + Theme Switch Veil + Snowfall Canvas -->
+  <div id="aurora-sky" class="aurora-sky" aria-hidden="true">
+    <span class="aurora-ribbon aurora-ribbon--primary"></span>
+    <span class="aurora-ribbon aurora-ribbon--secondary"></span>
+  </div>
+  <div id="theme-veil" class="theme-transition-veil" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="FROST Home">
+        <span class="snowflake-icon" aria-hidden="true">❄</span>
+        <span class="brand-text">
+          <span class="brand-name">FROST</span>
+          <span class="brand-tagline">THE ART OF GLIDING</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">Our World</a></li>
+          <li><a href="experiences.html" class="nav-link">Experiences</a></li>
+          <li><a href="journal.html" class="nav-link is-active">Gallery &amp; Journal</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQs</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggleBtn"
+          aria-label="Switch to night northern lights mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-orb" aria-hidden="true">
+            <span class="theme-toggle-icon theme-toggle-icon--sun">☀</span>
+            <span class="theme-toggle-icon theme-toggle-icon--moon">✦</span>
+          </span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Snow Day</span>
+        </button>
+
+        <button type="button" class="btn btn-nav open-booking-btn" data-experience="Winter Together">
+          Book a Session
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="section page-hero">
+      <div class="container">
+        <p class="eyebrow">VISUAL ARCHIVE &amp; STORIES</p>
+        <h1 class="page-title">Made of ice. Made of memories.</h1>
+        <p class="page-subtitle">
+          Reflections on winter light, the hush of steel blades on fresh ice, and why slowing down on a frozen surface feels timeless.
+        </p>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="container">
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-item--wide reveal">
+            <img
+              src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1400&q=80"
+              alt="Skater carving a smooth curve across cold winter ice"
+              class="gallery-img"
+            />
+            <figcaption class="gallery-caption">Golden hour turns on clear alpine ice</figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--tall reveal">
+            <img
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"
+              alt="Frosted winter peaks and crystalline mountain air"
+              class="gallery-img"
+            />
+            <figcaption class="gallery-caption">Crisp high-altitude stillness</figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80"
+              alt="Soft glowing winter lights reflecting across cold surfaces"
+              class="gallery-img"
+            />
+            <figcaption class="gallery-caption">Lantern glow after dusk</figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=1000&q=80"
+              alt="Fresh snow dusting winter pines beside the rink"
+              class="gallery-img"
+            />
+            <figcaption class="gallery-caption">Fresh snowfall around the perimeter</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section journal-notes-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-meta">
+            <span class="section-num">01</span>
+            <span class="section-label">WINTER NOTES</span>
+          </div>
+          <h2 class="section-heading">Notes from the Ice</h2>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-card reveal">
+            <span class="note-tag">RHYTHM &amp; BALANCE</span>
+            <h3 class="note-title">Why First Turns Feel Like Floating</h3>
+            <p class="body-text">
+              Unlike running or walking, skating converts gentle weight shifts into continuous momentum. Once your knees soften and your gaze lifts toward the horizon, the ice carries you forward with minimal effort.
+            </p>
+          </article>
+
+          <article class="note-card reveal">
+            <span class="note-tag">LIGHT &amp; ATMOSPHERE</span>
+            <h3 class="note-title">The Quiet Magic of Twilight Sessions</h3>
+            <p class="body-text">
+              As daylight fades into deep midnight blue, ice blue and soft lavender reflections dance across the rink. Evening sessions turn movement into a calm, cinematic ritual.
+            </p>
+          </article>
+        </div>
+
+        <div class="section-footer-cta reveal">
+          <button type="button" class="btn btn-primary btn-lg open-booking-btn" data-experience="Winter Together">
+            Book a Demo Session
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo footer-logo" aria-label="FROST Back to Top">
+          <span class="snowflake-icon" aria-hidden="true">❄</span>
+          <span class="brand-text">
+            <span class="brand-name">FROST</span>
+            <span class="brand-tagline">A LITTLE MORE MAGIC. A LITTLE MORE ICE.</span>
+          </span>
+        </a>
+      </div>
+      <div class="footer-actions">
+        <a href="#top" class="back-to-top">Back to Top ↑</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">&copy; <span id="currentYear">2026</span> FROST — The Art of Gliding. All rights reserved.</p>
+      <p class="disclaimer">
+        Fictional showcase demonstration: FROST is a conceptual brand created for design and interactive demonstration purposes. No real reservations, tickets, or bookings are processed.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog" tabindex="-1">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close booking modal">&times;</button>
+      <div id="bookingFormView">
+        <p class="eyebrow modal-eyebrow">SESSION DEMONSTRATION</p>
+        <h2 class="modal-title" id="modalTitle">Book Your Ice Session</h2>
+        <p class="modal-note">Demo preview only — no real reservation or payment is made.</p>
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="skaterName">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="skaterName" name="skaterName" placeholder="e.g., Clara Lindholm" required autocomplete="name" />
+            <span class="error-msg" id="nameError" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="experienceSelect">Experience <span aria-hidden="true">*</span></label>
+            <select id="experienceSelect" name="experienceSelect" required>
+              <option value="First Glide">First Glide — For the Beginners</option>
+              <option value="Free Skate">Free Skate — For the Adventurous</option>
+              <option value="Winter Together">Winter Together — For Everyone</option>
+            </select>
+            <span class="error-msg" id="experienceError" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="preferredDate">Preferred Date <span aria-hidden="true">*</span></label>
+            <input type="date" id="preferredDate" name="preferredDate" required />
+            <span class="error-msg" id="dateError" role="alert"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Confirm Demo Request</button>
+        </form>
+      </div>
+      <div class="modal-success" id="bookingSuccessView" hidden>
+        <div class="success-badge" aria-hidden="true">❄</div>
+        <h3 class="success-title">Demo Session Reserved</h3>
+        <p class="success-summary" id="successSummary"></p>
+        <p class="modal-note">
+          Reminder: This is a fictional front-end demonstration and no actual booking has been recorded.
+        </p>
+        <button type="button" class="btn btn-secondary" id="bookAnotherBtn">Book Another Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

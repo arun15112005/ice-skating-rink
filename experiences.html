@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore FROST skating sessions, filter by skater level, and build a custom winter outing." />
+  <title>Experiences — FROST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- Northern Lights Sky (Dark Mode) + Theme Switch Veil + Snowfall Canvas -->
+  <div id="aurora-sky" class="aurora-sky" aria-hidden="true">
+    <span class="aurora-ribbon aurora-ribbon--primary"></span>
+    <span class="aurora-ribbon aurora-ribbon--secondary"></span>
+  </div>
+  <div id="theme-veil" class="theme-transition-veil" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="FROST Home">
+        <span class="snowflake-icon" aria-hidden="true">❄</span>
+        <span class="brand-text">
+          <span class="brand-name">FROST</span>
+          <span class="brand-tagline">THE ART OF GLIDING</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">Our World</a></li>
+          <li><a href="experiences.html" class="nav-link is-active">Experiences</a></li>
+          <li><a href="journal.html" class="nav-link">Gallery &amp; Journal</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQs</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggleBtn"
+          aria-label="Switch to night northern lights mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-orb" aria-hidden="true">
+            <span class="theme-toggle-icon theme-toggle-icon--sun">☀</span>
+            <span class="theme-toggle-icon theme-toggle-icon--moon">✦</span>
+          </span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Snow Day</span>
+        </button>
+
+        <button type="button" class="btn btn-nav open-booking-btn" data-experience="Free Skate">
+          Book a Session
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="section page-hero">
+      <div class="container">
+        <p class="eyebrow">CURATED ICE SESSIONS</p>
+        <h1 class="page-title">Your ice. Your adventure.</h1>
+        <p class="page-subtitle">
+          Filter sessions by mood and skill level, compare ice conditions, and launch a demo reservation with your chosen experience preselected.
+        </p>
+
+        <!-- Interactive Category Filter -->
+        <div class="filter-bar" role="group" aria-label="Filter experiences by category">
+          <button type="button" class="filter-chip is-active" data-filter="all">All Sessions</button>
+          <button type="button" class="filter-chip" data-filter="beginner">Beginners</button>
+          <button type="button" class="filter-chip" data-filter="adventurous">Adventurous</button>
+          <button type="button" class="filter-chip" data-filter="everyone">Groups &amp; Families</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experiences-section">
+      <div class="container">
+        <div class="experiences-grid" id="filteredExperiencesGrid">
+          <article class="exp-card reveal" data-category="beginner">
+            <div class="exp-media">
+              <img
+                src="https://images.unsplash.com/photo-1515734674582-29010bb37906?auto=format&fit=crop&w=900&q=80"
+                alt="Calm winter ice surface ready for beginners"
+                class="exp-img"
+              />
+              <span class="exp-number" aria-hidden="true">01</span>
+            </div>
+            <div class="exp-body">
+              <span class="exp-category">For the Beginners. &bull; 60 Min</span>
+              <h2 class="exp-title">FIRST GLIDE</h2>
+              <p class="exp-desc">
+                Discover the joy of ice skating at your own pace on a relaxed, uncrowded surface with optional stability frames.
+              </p>
+              <ul class="feature-list">
+                <li>Calm morning &amp; early afternoon ice</li>
+                <li>Complimentary balance support on request</li>
+                <li>Beginner-friendly skate fitting guidance</li>
+              </ul>
+              <button type="button" class="btn btn-card open-booking-btn" data-experience="First Glide">
+                Book First Glide
+              </button>
+            </div>
+          </article>
+
+          <article class="exp-card reveal" data-category="adventurous">
+            <div class="exp-media">
+              <img
+                src="https://images.unsplash.com/photo-1542662565-7e4b66bae529?auto=format&fit=crop&w=900&q=80"
+                alt="Dynamic winter ice and snowscape for adventurous skaters"
+                class="exp-img"
+              />
+              <span class="exp-number" aria-hidden="true">02</span>
+            </div>
+            <div class="exp-body">
+              <span class="exp-category">For the Adventurous. &bull; 90 Min</span>
+              <h2 class="exp-title">FREE SKATE</h2>
+              <p class="exp-desc">
+                Find your rhythm and make the ice your playground with wide perimeter lanes, crisp edges, and ambient night lighting.
+              </p>
+              <ul class="feature-list">
+                <li>Extended glide time &amp; open carving zones</li>
+                <li>Evening floodlights &amp; curated soundscape</li>
+                <li>Freshly resurfaced high-clarity ice</li>
+              </ul>
+              <button type="button" class="btn btn-card open-booking-btn" data-experience="Free Skate">
+                Book Free Skate
+              </button>
+            </div>
+          </article>
+
+          <article class="exp-card reveal" data-category="everyone">
+            <div class="exp-media">
+              <img
+                src="https://images.unsplash.com/photo-1482510183806-223e8d299733?auto=format&fit=crop&w=900&q=80"
+                alt="Festive winter lights and shared evening atmosphere"
+                class="exp-img"
+              />
+              <span class="exp-number" aria-hidden="true">03</span>
+            </div>
+            <div class="exp-body">
+              <span class="exp-category">For Everyone. &bull; 75 Min</span>
+              <h2 class="exp-title">WINTER TOGETHER</h2>
+              <p class="exp-desc">
+                Share laughter, create memories and enjoy the magic with friends, partners, and families under glowing winter lanterns.
+              </p>
+              <ul class="feature-list">
+                <li>Welcoming atmosphere for mixed skill levels</li>
+                <li>Warm lounge seating beside the rink</li>
+                <li>Youth &amp; adult skate sizes ready</li>
+              </ul>
+              <button type="button" class="btn btn-card open-booking-btn" data-experience="Winter Together">
+                Book Winter Together
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section reveal">
+      <div class="container cta-box">
+        <p class="eyebrow">NEXT STEP</p>
+        <h2 class="cta-heading">Want to see the atmosphere first?</h2>
+        <p class="cta-subtitle">Browse winter photography and seasonal notes in the Gallery &amp; Journal.</p>
+        <a href="journal.html" class="btn btn-secondary btn-lg">Visit Gallery &amp; Journal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo footer-logo" aria-label="FROST Back to Top">
+          <span class="snowflake-icon" aria-hidden="true">❄</span>
+          <span class="brand-text">
+            <span class="brand-name">FROST</span>
+            <span class="brand-tagline">A LITTLE MORE MAGIC. A LITTLE MORE ICE.</span>
+          </span>
+        </a>
+      </div>
+      <div class="footer-actions">
+        <a href="#top" class="back-to-top">Back to Top ↑</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">&copy; <span id="currentYear">2026</span> FROST — The Art of Gliding. All rights reserved.</p>
+      <p class="disclaimer">
+        Fictional showcase demonstration: FROST is a conceptual brand created for design and interactive demonstration purposes. No real reservations, tickets, or bookings are processed.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog" tabindex="-1">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close booking modal">&times;</button>
+      <div id="bookingFormView">
+        <p class="eyebrow modal-eyebrow">SESSION DEMONSTRATION</p>
+        <h2 class="modal-title" id="modalTitle">Book Your Ice Session</h2>
+        <p class="modal-note">Demo preview only — no real reservation or payment is made.</p>
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="skaterName">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="skaterName" name="skaterName" placeholder="e.g., Clara Lindholm" required autocomplete="name" />
+            <span class="error-msg" id="nameError" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="experienceSelect">Experience <span aria-hidden="true">*</span></label>
+            <select id="experienceSelect" name="experienceSelect" required>
+              <option value="First Glide">First Glide — For the Beginners</option>
+              <option value="Free Skate">Free Skate — For the Adventurous</option>
+              <option value="Winter Together">Winter Together — For Everyone</option>
+            </select>
+            <span class="error-msg" id="experienceError" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="preferredDate">Preferred Date <span aria-hidden="true">*</span></label>
+            <input type="date" id="preferredDate" name="preferredDate" required />
+            <span class="error-msg" id="dateError" role="alert"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Confirm Demo Request</button>
+        </form>
+      </div>
+      <div class="modal-success" id="bookingSuccessView" hidden>
+        <div class="success-badge" aria-hidden="true">❄</div>
+        <h3 class="success-title">Demo Session Reserved</h3>
+        <p class="success-summary" id="successSummary"></p>
+        <p class="modal-note">
+          Reminder: This is a fictional front-end demonstration and no actual booking has been recorded.
+        </p>
+        <button type="button" class="btn btn-secondary" id="bookAnotherBtn">Book Another Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
